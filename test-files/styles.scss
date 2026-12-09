@@ -1,0 +1,36 @@
+// SCSS variables and maps
+$primary: #fb64b6;
+$breakpoints: (
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+);
+
+@use "sass:map";
+
+@mixin respond($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+%button-base {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+}
+
+.button {
+  @extend %button-base;
+  background: lighten($primary, 10%);
+
+  &:hover { background: $primary; }
+  &--large { font-size: 1.25rem; }
+
+  @include respond("md") {
+    padding: 1rem 2rem;
+  }
+}
+
+@each $name, $width in $breakpoints {
+  .container-#{$name} { max-width: $width; }
+}

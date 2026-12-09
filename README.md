@@ -12,11 +12,46 @@ Hello, and thank you for downloading my VS Code Theme, Skye.
 
 ## Why did I build Skye?
 
-I have based Skye on the syntax theme used on [TailwindCSS.com](https://tailwindcss.com/). I think it's fantastic, and I couldn't find an extension on the Visual Studio Marketplace which matched it.
+I have based Skye on the syntax theme used on [TailwindCSS.com](https://tailwindcss.com/). As of version 0.1.0, it matches the code blocks on the Tailwind CSS v4 website. I think it's fantastic, and I couldn't find an extension on the Visual Studio Marketplace which matched it.
 
 ## Skye Is a Work in Progress
 
 If you have downloaded the theme, be prepared to find some bugs. I am constantly improving the package, but you are likely to encounter inconsistencies as I continue to test all of the different elements in VS Code.
+
+## Working on Skye
+
+You need [Node.js](https://nodejs.org/) 20 or later. The theme itself is a single file, [`themes/Skye-color-theme.json`](themes/Skye-color-theme.json).
+
+### Try your changes in VS Code
+
+Open this folder in VS Code and press <kbd>F5</kbd>. A second VS Code window opens with Skye loaded. Select it with **Preferences: Color Theme**, then open the files in [`test-files/`](test-files/), which cover the common languages. When you save the theme file, the second window updates straight away.
+
+To use your build of Skye in your own projects without publishing it, package it and install the `.vsix` file:
+
+```sh
+npx @vscode/vsce package                  # creates skye-<version>.vsix
+code --install-extension skye-0.1.0.vsix  # use the file name vsce printed
+```
+
+Run both commands again after each change. To remove it, uninstall Skye from the Extensions view.
+
+### Check the colours with the preview script
+
+The preview script colours every file in `test-files/` with the theme, takes a screenshot of each one, and scores how consistent and readable the colours are. It flags tokens that don't have the colour you'd expect, such as a string that isn't sky-300, or an `import` that is a different colour in one language.
+
+```sh
+npm run preview:install   # once, installs the script's dependencies
+npm run preview           # every file in test-files/
+npm run preview -- vue    # only files whose name contains "vue"
+```
+
+The results go to `scripts/preview/out/`:
+
+- `index.html` shows every file on one page. Hover over a token to see its TextMate scopes.
+- `screenshots/` has one PNG per file.
+- `report.md` has the scores and lists each problem it found.
+
+When you change a colour on purpose, update the expected colour in `scripts/preview/rules.mjs` too, or the report will flag your change. The script uses [Shiki](https://shiki.style) rather than VS Code itself, so some languages, such as Vue, can look different in the editor. [`scripts/preview/README.md`](scripts/preview/README.md) explains the scores and these limits.
 
 ## I've Found an Issue!
 
