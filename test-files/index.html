@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skye theme preview</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="bg-gray-950 text-slate-50">
+    <!-- Card from the Tailwind homepage -->
+    <div class="flex flex-col items-center p-7 rounded-2xl">
+      <div>
+        <img class="size-48 shadow-xl rounded-md" alt="" src="/img/cover.png" />
+      </div>
+      <div class="flex">
+        <span class="text-2xl font-medium">Class Warfare</span>
+        <span class="font-medium text-sky-500">The Anti-Patterns</span>
+        <span class="flex gap-2 font-medium">
+          <span>No. 4</span>
+          <span>&middot;</span>
+          <span>2025</span>
+        </span>
+      </div>
+    </div>
+
+    <form action="/subscribe" method="post">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required disabled />
+      <button type="submit" class="hover:bg-sky-400 focus:ring-3">Subscribe</button>
+    </form>
+
+    <script>
+      const button = document.querySelector("button");
+      button.addEventListener("click", () => console.log("clicked"));
+    </script>
+  </body>
+</html>

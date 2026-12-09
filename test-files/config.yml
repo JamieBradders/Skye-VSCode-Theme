@@ -1,0 +1,34 @@
+# CI workflow
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NODE_VERSION: 22
+  EMPTY:
+  ENABLED: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          npm ci
+          npm run build
+      - name: Notify
+        if: ${{ failure() }}
+        run: echo "Build failed on ${{ matrix.os }}"
+anchors:
+  base: &base
+    retries: 3
+    timeout: 30.5
+  derived:
+    <<: *base
+    note: "double quoted"

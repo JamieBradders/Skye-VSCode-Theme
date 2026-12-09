@@ -1,0 +1,28 @@
+{
+  "name": "skye",
+  "version": "0.1.0",
+  "private": true,
+  "count": 42,
+  "ratio": 0.75,
+  "enabled": true,
+  "nothing": null,
+  "contributes": {
+    "themes": [
+      {
+        "label": "Skye",
+        "uiTheme": "vs-dark",
+        "path": "./themes/Skye-color-theme.json"
+      }
+    ],
+    "nested": {
+      "level2": {
+        "level3": {
+          "level4": {
+            "deep": "value with \"escaped\" quotes and a \n newline"
+          }
+        }
+      }
+    }
+  },
+  "keywords": ["theme", "dark theme", "tailwind"]
+}

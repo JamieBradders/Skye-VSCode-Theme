@@ -1,0 +1,19 @@
+{% extends "layouts/base.njk" %}
+
+{% set title = "Skye theme preview" %}
+
+{% block content %}
+  {# A Nunjucks comment #}
+  <ul class="divide-y">
+    {% for person in people %}
+      <li class="flex py-4">
+        {{ person.name | upper }}
+        {% if person.email and person.active %}
+          <a href="mailto:{{ person.email }}">{{ person.email }}</a>
+        {% else %}
+          <span>No email</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

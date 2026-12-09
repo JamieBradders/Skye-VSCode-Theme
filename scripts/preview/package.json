@@ -1,0 +1,14 @@
+{
+  "name": "skye-preview",
+  "private": true,
+  "description": "Renders test-files/ with the Skye theme and scores readability",
+  "type": "module",
+  "scripts": {
+    "start": "node preview.mjs"
+  },
+  "devDependencies": {
+    "jsonc-parser": "^3.3.1",
+    "playwright-core": "^1.49.0",
+    "shiki": "^3.0.0"
+  }
+}
