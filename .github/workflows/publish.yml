@@ -3,11 +3,15 @@
 #
 # The tag must match "version" in package.json.
 #
-# Repository secrets (Settings > Secrets and variables > Actions):
-#   VSCE_PAT  Required. Azure DevOps personal access token with the
-#             Marketplace > Manage scope, for the JamieBradders publisher.
-#   OVSX_PAT  Optional. Open VSX token (open-vsx.org). If it is set, Skye is
-#             also published to Open VSX for Cursor, VSCodium and Windsurf.
+# Publishing to the VS Code Marketplace uses Trusted Publishing, so there is
+# no token to store or renew. Set it up once at
+# marketplace.visualstudio.com/manage > JamieBradders > Trusted Publishing,
+# with a policy for owner JamieBradders, repository Skye-VSCode-Theme and
+# workflow publish.yml (leave Environment empty).
+#
+# Optional repository secret (Settings > Secrets and variables > Actions):
+#   OVSX_PAT  Open VSX token (open-vsx.org). If it is set, Skye is also
+#             published to Open VSX for Cursor, VSCodium and Windsurf.
 
 name: Publish
 
@@ -18,6 +22,7 @@ on:
 
 permissions:
   contents: write # to create the GitHub release
+  id-token: write # for Marketplace Trusted Publishing
 
 concurrency:
   group: publish
@@ -44,12 +49,10 @@ jobs:
           fi
 
       - name: Package
-        run: npx --yes @vscode/vsce@3 package --out skye.vsix
+        run: npx --yes @vscode/vsce@4 package --out skye.vsix
 
       - name: Publish to the VS Code Marketplace
-        run: npx --yes @vscode/vsce@3 publish --packagePath skye.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce@4 publish --oidc --packagePath skye.vsix
 
       - name: Publish to Open VSX
         if: env.OVSX_PAT != ''
