@@ -5,3 +5,4 @@ vsc-extension-quickstart.md
 test-files/**
 *.vsix
 scripts/**
+.github/**

@@ -1,0 +1,64 @@
+# Publishes Skye when a version tag is pushed:
+#   git tag v0.1.0 && git push origin v0.1.0
+#
+# The tag must match "version" in package.json.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   VSCE_PAT  Required. Azure DevOps personal access token with the
+#             Marketplace > Manage scope, for the JamieBradders publisher.
+#   OVSX_PAT  Optional. Open VSX token (open-vsx.org). If it is set, Skye is
+#             also published to Open VSX for Cursor, VSCodium and Windsurf.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # to create the GitHub release
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}. Bump the version or fix the tag."
+            exit 1
+          fi
+
+      - name: Package
+        run: npx --yes @vscode/vsce@3 package --out skye.vsix
+
+      - name: Publish to the VS Code Marketplace
+        run: npx --yes @vscode/vsce@3 publish --packagePath skye.vsix
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+
+      - name: Publish to Open VSX
+        if: env.OVSX_PAT != ''
+        run: npx --yes ovsx publish skye.vsix -p "$OVSX_PAT"
+
+      - name: Create GitHub release
+        run: |
+          mv skye.vsix "skye-${GITHUB_REF_NAME#v}.vsix"
+          gh release create "${GITHUB_REF_NAME}" "skye-${GITHUB_REF_NAME#v}.vsix" \
+            --title "${GITHUB_REF_NAME}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

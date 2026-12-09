@@ -53,8 +53,24 @@ The results go to `scripts/preview/out/`:
 
 When you change a colour on purpose, update the expected colour in `scripts/preview/rules.mjs` too, or the report will flag your change. The script uses [Shiki](https://shiki.style) rather than VS Code itself, so some languages, such as Vue, can look different in the editor. [`scripts/preview/README.md`](scripts/preview/README.md) explains the scores and these limits.
 
+### Releasing a new version
+
+1. Update `version` in `package.json` and add an entry to `CHANGELOG.md`, then merge to `main`.
+2. Tag the merge commit with the same version and push the tag:
+
+   ```sh
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+
+Pushing the tag runs the [Publish workflow](.github/workflows/publish.yml). It publishes Skye to the VS Code Marketplace and creates a GitHub release with the `.vsix` attached. If the tag and `package.json` don't match, the workflow stops before publishing anything.
+
 ## I've Found an Issue!
 
 If you find a problem with the package, please raise an issue on [Skye's Github Page](https://github.com/JamieBradders/Skye-VSCode-Theme). Also, if you would like to contribute to the project, please submit a Pull Request, and I will review it as soon as possible.
+
+## License
+
+Skye is released under the [MIT License](LICENSE).
 
 **Made with ❤️ by Bradders**
