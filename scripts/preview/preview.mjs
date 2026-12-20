@@ -4,20 +4,21 @@
 //   out/screenshots/    one PNG per file
 //   out/report.md       scores, inconsistent tokens and uncoloured scopes
 //
-// Usage: node preview.mjs [--no-screenshots] [--theme=path/to/theme.json] [name-filter ...]
+// Usage: node preview.mjs [--no-screenshots] [--light | --theme=path/to/theme.json] [name-filter ...]
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseJsonc } from "jsonc-parser";
 import { createHighlighter } from "shiki";
-import { palette, roles, languages } from "./rules.mjs";
+import { palettes, lightEquivalent, roles, languages } from "./rules.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const args = process.argv.slice(2);
 const themeArg = args.find((a) => a.startsWith("--theme="));
-const themePath = themeArg ? path.resolve(themeArg.slice(8)) : path.join(root, "themes/Skye-color-theme.json");
+const defaultTheme = args.includes("--light") ? "themes/Skye-Light-color-theme.json" : "themes/Skye-color-theme.json";
+const themePath = themeArg ? path.resolve(themeArg.slice(8)) : path.join(root, defaultTheme);
 const samplesDir = path.join(root, "test-files");
 const outDir = path.join(here, "out");
 
@@ -26,13 +27,18 @@ const filters = args.filter((a) => !a.startsWith("--"));
 
 // ---------------------------------------------------------------- theme ----
 const theme = parseJsonc(fs.readFileSync(themePath, "utf8"), [], { allowTrailingComma: true });
+theme.displayName = theme.name ?? "Skye";
 theme.name = "skye";
+const isLight = theme.type === "light";
+const palette = isLight ? palettes.light : palettes.dark;
+const expected = (role) => (isLight ? lightEquivalent[role.expect] : role.expect);
 const ui = {
   background: theme.colors["editor.background"],
   foreground: theme.colors["editor.foreground"].toLowerCase(),
   lineNumber: theme.colors["editorLineNumber.foreground"],
   frame: theme.colors["sideBar.background"],
   border: theme.colors["editorGroup.border"] ?? "#ffffff1a",
+  muted: theme.colors["descriptionForeground"] ?? "#6a7282",
 };
 const colourName = Object.fromEntries(Object.entries(palette).map(([k, v]) => [v, k]));
 const nameOf = (hex) => colourName[hex] ?? hex;
@@ -116,11 +122,11 @@ function analyse(file, tokens) {
         const tally = roleColours.get(role.name) ?? new Map();
         tally.set(colour, (tally.get(colour) ?? 0) + size);
         roleColours.set(role.name, tally);
-        if (palette[role.expect] === colour) matched += size;
+        if (palette[expected(role)] === colour) matched += size;
         else {
           token.issue = true;
-          const key = `${role.name}|${nameOf(colour)}|${role.expect}`;
-          const entry = mismatches.get(key) ?? { role: role.name, got: nameOf(colour), expected: role.expect, leaf, examples: new Set(), chars: 0 };
+          const key = `${role.name}|${nameOf(colour)}|${expected(role)}`;
+          const entry = mismatches.get(key) ?? { role: role.name, got: nameOf(colour), expected: expected(role), leaf, examples: new Set(), chars: 0 };
           entry.examples.add(part.content.trim().slice(0, 30));
           entry.chars += size;
           mismatches.set(key, entry);
@@ -184,22 +190,22 @@ function renderCard(result, tokens, lang) {
 }
 
 function renderPage(cards) {
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Skye preview</title><style>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(theme.displayName)} preview</title><style>
   body{margin:0;padding:32px;background:${ui.frame};color:${ui.foreground};font:14px/1.5 system-ui,sans-serif}
   .toolbar{margin-bottom:24px;display:flex;gap:16px;align-items:center}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(760px,1fr));gap:24px}
   .card{background:${ui.frame};border:1px solid ${ui.border};border-radius:16px;padding:6px;overflow:hidden}
   header{display:flex;gap:10px;align-items:baseline;padding:8px 10px 12px;flex-wrap:wrap}
-  .dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffffff33;margin-right:6px}
-  .lang{color:#6a7282}.score{margin-left:auto;font-weight:600;font-size:18px}.score small{color:#6a7282;font-size:12px}
-  .sub{width:100%;color:#6a7282;font-size:12px}
-  pre{margin:0;background:${ui.background};border-radius:10px;padding:16px 16px 16px 0;overflow:auto;box-shadow:inset 0 0 0 1px #ffffff0d}
+  .dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:${ui.border};margin-right:6px}
+  .lang{color:${ui.muted}}.score{margin-left:auto;font-weight:600;font-size:18px}.score small{color:${ui.muted};font-size:12px}
+  .sub{width:100%;color:${ui.muted};font-size:12px}
+  pre{margin:0;background:${ui.background};border-radius:10px;padding:16px 16px 16px 0;overflow:auto;box-shadow:inset 0 0 0 1px ${ui.border}}
   code{font:13px/1.7 "JetBrains Mono","SF Mono",Menlo,monospace;counter-reset:line;display:block}
   .line{display:block;padding-left:56px;position:relative;min-height:1.7em;white-space:pre}
   .line::before{counter-increment:line;content:counter(line);position:absolute;left:0;width:40px;text-align:right;color:${ui.lineNumber};user-select:none}
   body.show-issues .issue{outline:1px dashed #ff6568;outline-offset:1px}
   </style></head><body>
-  <div class="toolbar"><b>Skye preview</b><label><input type="checkbox" onchange="document.body.classList.toggle('show-issues',this.checked)"> outline inconsistent tokens</label><span style="color:#6a7282">Hover any token to see its scopes.</span></div>
+  <div class="toolbar"><b>${esc(theme.displayName)} preview</b><label><input type="checkbox" onchange="document.body.classList.toggle('show-issues',this.checked)"> outline inconsistent tokens</label><span style="color:${ui.muted}">Hover any token to see its scopes.</span></div>
   <div class="grid">${cards.join("\n")}</div></body></html>`;
 }
 
@@ -237,7 +243,7 @@ function renderReport(results) {
     .slice(0, 6)
     .map(([a, b, d]) => `| ${nameOf(a)} | ${nameOf(b)} | ${d.toFixed(1)}${d < 8 ? " ⚠️" : ""} | ${[...rolesByColour.get(a)].join(", ")} / ${[...rolesByColour.get(b)].join(", ")} |`)
     .join("\n");
-  return `# Skye preview report
+  return `# ${theme.displayName} preview report
 
 Overall score: **${avg.toFixed(0)}/100** across ${results.length} files.
 

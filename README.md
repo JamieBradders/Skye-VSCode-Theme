@@ -10,6 +10,21 @@ Hello, and thank you for downloading my VS Code Theme, Skye.
 
 ---
 
+## Skye and Skye Light
+
+Skye comes in two variants. Select either with **Preferences: Color Theme**.
+
+- **Skye**: the dark theme, matching the code blocks on tailwindcss.com.
+- **Skye Light**: a light theme for daytime. Each kind of token keeps the same colour family as in Skye (strings are sky, tags pink, keywords violet, functions teal), in a darker shade that's easy to read on white. Switching between the two changes how bright the colours are, not what they mean.
+
+To switch automatically with your system appearance, add this to your settings:
+
+```json
+"window.autoDetectColorScheme": true,
+"workbench.preferredDarkColorTheme": "Skye",
+"workbench.preferredLightColorTheme": "Skye Light"
+```
+
 ## Why did I build Skye?
 
 I have based Skye on the syntax theme used on [TailwindCSS.com](https://tailwindcss.com/). As of version 0.1.0, it matches the code blocks on the Tailwind CSS v4 website. I think it's fantastic, and I couldn't find an extension on the Visual Studio Marketplace which matched it.
@@ -20,7 +35,7 @@ If you have downloaded the theme, be prepared to find some bugs. I am constantly
 
 ## Working on Skye
 
-You need [Node.js](https://nodejs.org/) 20 or later. The theme itself is a single file, [`themes/Skye-color-theme.json`](themes/Skye-color-theme.json).
+You need [Node.js](https://nodejs.org/) 20 or later. Each theme is a single file: [`themes/Skye-color-theme.json`](themes/Skye-color-theme.json) for Skye and [`themes/Skye-Light-color-theme.json`](themes/Skye-Light-color-theme.json) for Skye Light. Skye Light uses the same token rules as Skye with different colours, so when you add or change a rule in one, make the same change in the other.
 
 ### Try your changes in VS Code
 
@@ -43,6 +58,7 @@ The preview script colours every file in `test-files/` with the theme, takes a s
 npm run preview:install   # once, installs the script's dependencies
 npm run preview           # every file in test-files/
 npm run preview -- vue    # only files whose name contains "vue"
+npm run preview:light     # check Skye Light instead
 ```
 
 The results go to `scripts/preview/out/`:
@@ -51,7 +67,7 @@ The results go to `scripts/preview/out/`:
 - `screenshots/` has one PNG per file.
 - `report.md` has the scores and lists each problem it found.
 
-When you change a colour on purpose, update the expected colour in `scripts/preview/rules.mjs` too, or the report will flag your change. The script uses [Shiki](https://shiki.style) rather than VS Code itself, so some languages, such as Vue, can look different in the editor. [`scripts/preview/README.md`](scripts/preview/README.md) explains the scores and these limits.
+When you change a colour on purpose, update the expected colour in `scripts/preview/rules.mjs` too, or the report will flag your change. Roles name the Skye colour, and `lightEquivalent` gives the matching Skye Light colour. The script uses [Shiki](https://shiki.style) rather than VS Code itself, so some languages, such as Vue, can look different in the editor. [`scripts/preview/README.md`](scripts/preview/README.md) explains the scores and these limits.
 
 ### Releasing a new version
 

@@ -11,6 +11,7 @@ npm run preview:install   # once
 npm run preview           # all files
 npm run preview -- vue    # only files whose name contains "vue"
 npm run preview -- --no-screenshots
+npm run preview -- --light                            # Skye Light
 npm run preview -- --theme=path/to/other-theme.json   # compare a variant
 ```
 
@@ -30,7 +31,9 @@ Output goes to `scripts/preview/out/` (git-ignored):
 | Agreement (not scored) | Each kind of token has the same colour as in most other languages | The theme |
 | Close colours (not scored) | Pairs of colours used for different tokens that are hard to tell apart | The theme |
 
-When you change a colour on purpose, update `expect` in `rules.mjs` so the report keeps checking against what you intend.
+When you change a colour on purpose, update `expect` in `rules.mjs` so the report keeps checking against what you intend. `expect` names the Skye (dark) colour. For a theme with `"type": "light"`, the preview looks up the matching colour in `lightEquivalent` and checks it against `palettes.light`.
+
+Syntax colours on a white background rarely reach 7:1 without losing their hue, so Skye Light scores lower on contrast than Skye even though every colour passes WCAG AA (4.5:1).
 
 ## Limits
 

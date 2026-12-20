@@ -3,21 +3,57 @@
 // innermost scope (`leaf`) and, optionally, its parent scopes (`within`).
 //
 // Edit `expect` here when you deliberately change a colour in the theme.
+// `expect` names the Skye (dark) colour; `lightEquivalent` gives the colour
+// Skye Light uses for the same kind of token, so one set of roles checks both.
 
-export const palette = {
-  "slate-50": "#f8fafc",
-  "slate-200": "#e2e8f0",
-  "slate-300": "#cad5e2",
-  "slate-400": "#90a1b9",
-  "pink-400": "#fb64b6",
-  "sky-300": "#77d4ff",
-  "teal-100": "#cbfbf1",
-  "teal-200": "#96f7e4",
-  "blue-200": "#bedbff",
-  "blue-400": "#54a2ff",
-  "violet-300": "#c4b4ff",
-  "rose-300": "#ffa2ae",
-  "amber-200": "#fee685",
+export const palettes = {
+  dark: {
+    "slate-50": "#f8fafc",
+    "slate-200": "#e2e8f0",
+    "slate-300": "#cad5e2",
+    "slate-400": "#90a1b9",
+    "pink-400": "#fb64b6",
+    "sky-300": "#77d4ff",
+    "teal-100": "#cbfbf1",
+    "teal-200": "#96f7e4",
+    "blue-200": "#bedbff",
+    "blue-400": "#54a2ff",
+    "violet-300": "#c4b4ff",
+    "rose-300": "#ffa2ae",
+    "amber-200": "#fee685",
+  },
+  // Same hue for each kind of token, darker on the scale so it reads on white.
+  light: {
+    "slate-900": "#0f172b",
+    "slate-800": "#1d293d",
+    "slate-600": "#45556c",
+    "slate-500": "#62748e",
+    "pink-600": "#e60076",
+    "sky-700": "#0069a8",
+    "teal-800": "#005f5a",
+    "teal-700": "#00786f",
+    "blue-800": "#193cb8",
+    "blue-600": "#155dfc",
+    "violet-600": "#7f22fe",
+    "rose-700": "#c70036",
+    "amber-700": "#bb4d00",
+  },
+};
+
+export const lightEquivalent = {
+  "slate-50": "slate-900",
+  "slate-200": "slate-800",
+  "slate-300": "slate-600",
+  "slate-400": "slate-500",
+  "pink-400": "pink-600",
+  "sky-300": "sky-700",
+  "teal-100": "teal-800",
+  "teal-200": "teal-700",
+  "blue-200": "blue-800",
+  "blue-400": "blue-600",
+  "violet-300": "violet-600",
+  "rose-300": "rose-700",
+  "amber-200": "amber-700",
 };
 
 const CSS = /^source\.(css|scss|less|postcss|sass)/;

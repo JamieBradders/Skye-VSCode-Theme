@@ -6,6 +6,11 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+### Added
+
+- Skye Light, a light companion to Skye. Each kind of token keeps its hue from the dark theme, moved down the Tailwind scale so it reads on white: strings are sky-700, tags pink-600, keywords violet-600, functions teal-700, variables rose-700, types blue-600, and comments and punctuation slate-500. Every syntax colour has at least 4.5:1 contrast against the editor background.
+- `npm run preview:light` checks Skye Light with the preview script.
+
 ## [0.1.0] - 2026-12-09
 
 ### Changed

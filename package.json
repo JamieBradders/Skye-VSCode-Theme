@@ -1,7 +1,7 @@
 {
   "name": "skye",
   "displayName": "Skye",
-  "description": "A dark theme for VS Code that is inspired by the syntax theme used on the TailwindCSS website",
+  "description": "Dark and light themes for VS Code inspired by the syntax theme used on the TailwindCSS website",
   "version": "0.1.0",
   "publisher": "JamieBradders",
   "license": "MIT",
@@ -18,11 +18,13 @@
   ],
   "scripts": {
     "preview:install": "npm --prefix scripts/preview install",
-    "preview": "npm --prefix scripts/preview start --"
+    "preview": "npm --prefix scripts/preview start --",
+    "preview:light": "npm --prefix scripts/preview start -- --light"
   },
   "keywords": [
     "theme",
     "dark theme",
+    "light theme",
     "tailwind theme",
     "skye theme"
   ],
@@ -32,6 +34,11 @@
         "label": "Skye",
         "uiTheme": "vs-dark",
         "path": "./themes/Skye-color-theme.json"
+      },
+      {
+        "label": "Skye Light",
+        "uiTheme": "vs",
+        "path": "./themes/Skye-Light-color-theme.json"
       }
     ]
   }

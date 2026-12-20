@@ -1,3 +1,4 @@
 node_modules
 *.vsix
 scripts/preview/out/
+.DS_Store
